@@ -107,10 +107,17 @@ SERVICES = [
    ("Exterior repainting", "Villa exteriors and tower facades, including dual-tone schemes. Preparation comes first: cleaning, crack and surface repair, then primer and finish coats suited to UAE sun and heat."),
    ("Interiors and decorative work", "Apartments, offices and restaurants, from full repaints to accent and feature walls, texture paint and Venetian-style plaster finishes."),
    ("Occupied buildings", "We plan access, protection and working hours around residents, tenants and diners, and keep areas clean and safe each shift."),
-   ("Paint systems", "On our painting jobs we commonly use Jotun interior and exterior systems, including the Fenomastic and Jotashield ranges, applied to the manufacturer's specification for each surface."),
+   ("Paint systems", "On our painting jobs we commonly use Jotun interior and exterior systems, including the Fenomastic and Jotashield ranges, applied to the manufacturer's specification for each surface. We also work with National Paints systems where a specification calls for them."),
+   ("Who we paint for", "Villa owners, residential communities and buildings, commercial towers, offices and restaurants, and the facilities managers and property owners who look after them. Typical scopes are a full exterior repaint of a villa or tower, a refresh of common areas in a residential building, a new colour scheme for an office or restaurant, and planned or reactive repainting as part of facilities management work."),
+   ("Repairs before the repaint", "Paint fails early when it goes over cracks, loose render or damp. Because civil works and waterproofing are our own trades, the same team that paints can repair cracks and damaged surfaces and deal with the cause of damp first, so the new finish is not covering a problem that will show through again."),
+   ("Painting as part of a fit-out", "In an office or washroom fit-out, painting comes near the end of the programme, after partitions, ceilings and joinery and before the final floor finish. When the fit-out is ours, painting is sequenced in the same programme, so the painters start when the previous trade finishes."),
+   ("What to ask before you choose a painter", "Ask for a site visit before the price, an itemised quotation naming the paint system and the number of coats, the preparation and repair work included, how the building and its occupants will be protected, and the warranty terms in writing. A price without a named system and preparation method cannot be compared fairly with another."),
   ],
-  items=["Tower facades", "Villa exteriors", "Feature walls", "Texture paint", "Decorative finishes"],
-  projects=[], related=["civil-works", "fit-out", "waterproofing"], faq=[("Do you repaint whole building facades?", "Yes. We repaint villa exteriors and tower facades, including dual-tone schemes, with access, preparation and protection planned for the building.")]),
+  items=["Tower facades", "Villa exteriors", "Dual-tone schemes", "Common areas", "Offices and restaurants", "Feature walls", "Texture paint", "Decorative finishes"],
+  projects=[], related=["civil-works", "fit-out", "waterproofing"], faq=[("Do you repaint whole building facades?", "Yes. We repaint villa exteriors and tower facades, including dual-tone schemes, with access, preparation and protection planned for the building."),
+   ("Do you repair cracks before painting?", "Yes. Crack and surface repair is part of our preparation, and because civil works and waterproofing are our own trades we can fix the cause of damp or cracking before the new paint goes on."),
+   ("Which paint brands do you use?", "We commonly use Jotun interior and exterior systems, including the Fenomastic and Jotashield ranges, and also work with National Paints systems. The system is named in the quotation."),
+   ("Can you paint while residents or staff are in the building?", "Yes. We plan access, protection and working hours around residents, tenants, staff and diners, and keep areas clean and safe at the end of each shift.")]),
  dict(slug="fire-systems", name="Fire Systems",
   title="Fire Pump Lines, Fire Doors & Intumescent Coating | Z-Link",
   desc="Fire pump suction line replacement, fire door overhaul and intumescent coatings in Dubai and Sharjah. Works needing DCD approval are done with DCD-approved partners.",
@@ -189,7 +196,7 @@ AREAS = [
 CSS = "/assets/css/pages.css"
 
 # Per-page sitemap lastmod (default 2026-11-07). Update when a page's content changes.
-LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23"}
+LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23", "/services/painting/": "2026-11-30"}
 
 
 def e(s):
