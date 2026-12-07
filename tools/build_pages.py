@@ -183,7 +183,19 @@ AREAS = [
   h1="Technical contractor in Dubai",
   lead="From our office in Business Bay, our crews cover Dubai's industrial areas, communities and towers for all eight of our trades.",
   places="Dubai Investments Park · International City · Al Quoz · Dubai Silicon Oasis · Jumeirah Village Circle · Business Bay · Dubai South",
-  projects=["dwc"]),
+  projects=["dwc"],
+  body=[
+   ("Where we work in Dubai", "Our office is Office 201, Bay Square, Business Bay, and our crews cover the whole emirate. Industrial work takes us to Dubai Investments Park, Al Quoz, Dubai Silicon Oasis and Dubai South. Residential and community work takes us to International City, Jumeirah Village Circle and the villa communities around them. Office, tower and fit-out work is often close to home in Business Bay."),
+   ("Warehouses, factories and car parks", "In Dubai's industrial areas we lay epoxy floors for warehouses, factories and car parks, waterproof warehouse and factory roofs, and apply protective coatings to tanks, pipework and steel. Most of these buildings keep running while we work, so floors and roofs are phased area by area with barricades, signage and permits, and night or weekend shifts where needed. At Al Maktoum International Airport (DWC) in Dubai South we laid 1,900 m² of anti-slip epoxy with aggregate broadcast on a vehicle parking bay, as specialist subcontractor."),
+   ("Villas, communities and residential buildings", "For villa owners, residential communities and the facilities managers who look after them, we repaint villa exteriors and tower facades, including dual-tone schemes, refresh common areas, waterproof roofs, terraces and wet areas, and build or repair landscaping and interlock paving. Work is planned around residents, with safe walkways and clean areas at the end of every shift."),
+   ("Offices and commercial towers", "We fit out and refurbish offices, renovate washrooms and repaint interiors in Dubai's commercial towers, phasing the work so part of the office stays in use. We are registered with Concordia for fit-out approvals in JLT and DMCC, and we prepare the drawings and documents a fit-out approval needs."),
+   ("Fire systems and Civil Defence", "We replace fire pump suction lines and fire mains, overhaul fire doors and apply intumescent coatings to structural steel. Works that need Dubai Civil Defence approval are carried out with DCD-approved partners, and we say so at quotation stage."),
+   ("One contractor for the whole package", "Civil works, waterproofing, flooring, coatings, painting, fire systems, landscaping and fit-out are our own trades. When a Dubai job needs concrete repair before waterproofing, or grinding before an epoxy floor, one programme covers every step. Steel items that need blasting and coating can go to our Al Sajaa workshop in Sharjah, a short drive away."),
+  ],
+  links=[("/services/epoxy-flooring/", "Epoxy flooring"), ("/services/waterproofing/", "Waterproofing"), ("/services/painting/", "Painting"), ("/services/fit-out/", "Turnkey fit-out"), ("/projects/", "Projects we have delivered"), ("/guides/warehouse-epoxy-flooring/", "Guide: epoxy flooring for warehouses")],
+  faq=[("Which parts of Dubai do you cover?", "We work across Dubai, including Dubai Investments Park, International City, Al Quoz, Dubai Silicon Oasis, Jumeirah Village Circle, Business Bay and Dubai South, from our office in Business Bay."),
+   ("Can you handle fit-out approvals in JLT and DMCC?", "Yes. We are registered with Concordia for fit-out approvals in JLT and DMCC and prepare the approval drawings and documents as part of the fit-out."),
+   ("Do you hold Dubai Civil Defence approval?", "Works that need Dubai Civil Defence approval are carried out with DCD-approved partners, and we state this at quotation stage.")]),
  dict(slug="sharjah", name="Sharjah",
   title="Contractor in Sharjah: Epoxy, Waterproofing, Coatings | Z-Link",
   desc="Z-Link's workshop is in Al Sajaa, Sharjah. Warehouse epoxy flooring, factory roof waterproofing and industrial coatings across Sharjah's industrial areas.",
@@ -196,7 +208,7 @@ AREAS = [
 CSS = "/assets/css/pages.css"
 
 # Per-page sitemap lastmod (default 2026-11-07). Update when a page's content changes.
-LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23", "/services/painting/": "2026-11-30"}
+LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23", "/services/painting/": "2026-11-30", "/areas/dubai/": "2026-12-07"}
 
 
 def e(s):
@@ -324,13 +336,19 @@ def build_area(a):
     path = f'/areas/{a["slug"]}/'
     crumbs = [("Home", "/"), ("Areas", "/#areas"), (a["name"], None)]
     cards = ''.join(f'<a class="svc-card" href="/services/{s["slug"]}/"><h3>{e(s["name"])}</h3><p>{e(s["lead"])}</p></a>' for s in SERVICES)
+    faqs = a.get("faq", []) + COMMON_FAQ
+    intro = ''
+    if a.get("body"):
+        secs = ''.join(f'<h2>{e(h)}</h2><p>{e(p)}</p>' for h, p in a["body"])
+        lks = ''.join(f'<li><a href="{u}">{e(n)}</a></li>' for u, n in a.get("links", []))
+        intro = f'<section class="block"><div class="wrap two-text"><div class="prose">{secs}</div><aside class="box"><h3>Office</h3><p>{e(ADDRESS)}</p><h3>Useful pages</h3><ul>{lks}</ul></aside></div></section>\n'
     body = f'''<section class="hero"><div class="wrap narrow">
   <span class="kicker">Areas we cover</span><h1>{e(a["h1"])}</h1><p class="lead">{e(a["lead"])}</p>
   <p class="places">{e(a["places"])}</p></div></section>
-<section class="block"><div class="wrap"><h2>Our services in {e(a["name"])}</h2><div class="svc-grid">{cards}</div></div></section>
+{intro}<section class="block"><div class="wrap"><h2>Our services in {e(a["name"])}</h2><div class="svc-grid">{cards}</div></div></section>
 {project_cards(a["projects"])}
-{faq_html(COMMON_FAQ)}'''
-    schema = {"@context": "https://schema.org", "@graph": [breadcrumb_schema(crumbs), faq_schema(COMMON_FAQ, path)]}
+{faq_html(faqs)}'''
+    schema = {"@context": "https://schema.org", "@graph": [breadcrumb_schema(crumbs), faq_schema(faqs, path)]}
     return path, page(path, a["title"], a["desc"], a["h1"], crumbs, body, schema)
 
 
