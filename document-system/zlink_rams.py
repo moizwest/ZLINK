@@ -321,4 +321,38 @@ def audit_rams(ra, ms, scope_items):
         f.append('MS does not cite its RA reference')
     if ra['ref'] != ms['ra_ref']:
         f.append(f'RA reference {ra["ref"]} differs from the one cited in MS ({ms["ra_ref"]})')
+    # D3 duplicate / repeated content inside each document (MD rule 23 Oct + 17 Nov 2026, RAMS 10 Dec 2026):
+    # no sentence, bullet or 9-word run may appear twice in the same document. Contacts and signatures are exempt.
+    for name, sp in (('RA', ra), ('MS', ms)):
+        f += [f'{name}: repeated content "{d}"' for d in find_repeats(sp)]
     return (not f, f)
+
+
+SHINGLE = 9
+
+
+def _norm(t):
+    return re.sub(r'[^a-z0-9#.\- ]+', ' ', t.lower()).split()
+
+
+def find_repeats(spec, skip=('contacts', 'approver', 'ref', 'ra_ref', 'subtitle')):
+    """Return word runs of SHINGLE words that occur in two different text items of one document."""
+    items = []
+    for k, v in spec.items():
+        if k in skip:
+            continue
+        if k == 'phases':      # PPE / Responsible / Hazard Ref columns repeat by design
+            v = [[st[1], st[2]] for _, ss in v for st in ss]
+        if k == 'hazards':     # Persons / Responsible columns repeat by design
+            v = [[h['activity'], h['hazard'], h['controls']] for h in v]
+        items += [t for t in _texts(v) if len(t.split()) >= SHINGLE]
+    seen, reps = {}, []
+    for i, t in enumerate(items):
+        w = _norm(t)
+        for j in range(len(w) - SHINGLE + 1):
+            g = ' '.join(w[j:j + SHINGLE])
+            if g in seen and seen[g] != i:
+                if not any(g in r or r in g for r in reps):
+                    reps.append(g)
+            seen.setdefault(g, i)
+    return reps

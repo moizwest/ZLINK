@@ -171,6 +171,13 @@ Project specs hold client data and live in the client's Drive folder — never i
 - R9 Subcontracted or vendor work names the client's approval requirement for subcontracting.
 - R10 Hold points: one for every client selection, sample, proof, drawing and commissioning test in the approved scope.
 - R11 Signature tables for Prepared / Reviewed / Approved (client) never split across pages.
+- R12 No duplicate or repeated content (MD rule 10 Dec 2026, building on 23 Oct and 17 Nov 2026). Every fact appears once in each document, in the place the format assigns it:
+  - Particulars table carries only reference, related RA/MS, location, client, approved scope, date, revision, permit, duration/validity. No Document Title, Project Name, Contractor, Trade Licence/TRN, Prepared By or Reviewed By rows — the title, banner, footer and signature table already carry them.
+  - The MS traceability table carries item, short title with the approved quantity/size, MS steps and RA rows; the approved detail (materials, brands, colours, tests) is written once in Section 5 or the step that executes it.
+  - Hazard controls live in the RA; MS steps say "controls: RA #n" instead of restating them. Hold points state the gate once; steps say "only after HP-0n".
+  - Exclusions are stated once (Section 7 RA / Section 6 MS), not again in the scope paragraphs. Programme dates are stated once (MS Section 1).
+  - Within the RA, a control appears in one row only; other rows refer to it ("as row 3"). Section 9 carries the emergency procedure; rows refer to it.
+  - Automated check: audit_rams fails any 9-word run that appears in two different items of one document (table columns that repeat by design — PPE, Responsible, Hazard Ref., Persons at Risk — and contacts/signatures are exempt). The auditor also reads the full text once for paraphrased repeats.
 
 **RAMS post-drafting audit (run by `audit_rams`, then by the Operations and QC Internal Auditor, before the MD sees it):**
 1. Every RR band recomputed; no residual HIGH; no residual above initial.
@@ -179,7 +186,8 @@ Project specs hold client data and live in the client's Drive folder — never i
 4. Scope register: every approved quantity, size, colour code, material, profile, brand, test, exclusion, programme and warranty term from the quotation appears verbatim in the MS.
 5. Price and PO scan: no AED, rate, amount, cost or money figure; no LPO / PO number; no advance, payment or invoice wording.
 6. RA ↔ MS references and revisions agree.
-7. Render check of the PDF: no table header orphaned, no signature block split.
+7. Repeat check: audit_rams D3 zero findings, then a full manual read for paraphrased repeats (R12).
+8. Render check of the PDF: no table header orphaned, no signature block split.
 
 ## C. Output set
 
@@ -228,4 +236,4 @@ section A is an equally mandatory, separate standard.
 - [ ] Repeated-phrase check (MD rule 17 Nov 2026): no phrase or sentence repeated anywhere in the document or its covering email — e.g. a SUBJECT that restates the line-item description, or an email restating figures already in the attachment. Only party legal names in signature blocks and reference numbers in the particulars may repeat.
 - [ ] B6 Payment Terms reads exactly "Payment Terms: 100% due upon receipt of the invoice."
 - [ ] No wording signalling reduced quality
-- [ ] R1–R11 and the RAMS post-drafting audit for every risk assessment and method statement (audit_rams PASS + render check)
+- [ ] R1–R12 and the RAMS post-drafting audit for every risk assessment and method statement (audit_rams PASS + render check)
