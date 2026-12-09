@@ -167,7 +167,7 @@ Project specs hold client data and live in the client's Drive folder — never i
 - R5 MS sections in this order: 1 Document information (incl. related RA, revision note, permit, duration) · 2 Purpose and scope with the scope-traceability table · 3 Team · 4 Equipment · 5 Materials · 6 Exclusions · 7 Sequence of work (Step, Activity, Description, PPE, Responsible, Hazard Ref.; phase rows merged) · 8 Hold points · 9 Emergency + contacts · 10 Environmental · 11 Signatures.
 - R6 Scope match (mandatory). The MS carries a traceability table with one row per item of the APPROVED quotation(s) as ordered on the PO: item number, approved scope in the quotation's own terms (areas, quantities, sizes, colours, materials, profiles, brands, tests), MS steps, RA rows. Nothing outside the approved items; nothing approved left out. Any deviation (client selection, re-sequence, change of finish) is written as a deviation and tied to a hold point for written client confirmation.
 - R7 Quotation exclusions, warranty wording, programme and duration are copied from the approved quotation, not rewritten. Client-side responsibilities (artwork, closures, approvals) are stated as the client's.
-- R8 No prices, rates, amounts or totals anywhere in an RA or MS.
+- R8 No prices, rates, amounts or totals anywhere in an RA or MS, and no LPO / PO numbers or financial wording (advance, payment, invoice, contract value) — MD rule 17 Nov 2026. The scope is cited by the approved quotation references only.
 - R9 Subcontracted or vendor work names the client's approval requirement for subcontracting.
 - R10 Hold points: one for every client selection, sample, proof, drawing and commissioning test in the approved scope.
 - R11 Signature tables for Prepared / Reviewed / Approved (client) never split across pages.
@@ -177,7 +177,7 @@ Project specs hold client data and live in the client's Drive folder — never i
 2. Every "RA #" in the MS exists in the RA; every MS step in the traceability table exists.
 3. Every approved item present in the traceability table, and no item that is not approved.
 4. Scope register: every approved quantity, size, colour code, material, profile, brand, test, exclusion, programme and warranty term from the quotation appears verbatim in the MS.
-5. Price scan: no AED, rate, amount, cost or money figure.
+5. Price and PO scan: no AED, rate, amount, cost or money figure; no LPO / PO number; no advance, payment or invoice wording.
 6. RA ↔ MS references and revisions agree.
 7. Render check of the PDF: no table header orphaned, no signature block split.
 

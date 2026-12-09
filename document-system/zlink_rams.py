@@ -97,7 +97,7 @@ def _contacts(doc, rows):
 
 def _out_of_scope(doc, spec):
     if spec.get('out_of_scope'):
-        _bullets(doc, spec['out_of_scope'], intro='Outside the approved scope (exclusions of the approved quotation / purchase order):')
+        _bullets(doc, spec['out_of_scope'], intro='Outside the approved scope (exclusions of the approved quotation):')
 
 
 # ---------------------------------------------------------------- RISK ASSESSMENT
@@ -187,7 +187,7 @@ def build_ms(spec, out):
     _heading(doc, '2. PURPOSE AND SCOPE')
     Z.para(doc, spec['purpose'], after=2)
     if spec.get('trace'):
-        Z.para(doc, 'Approved scope — every item of the approved quotation / purchase order and where it is executed:', 10, True,
+        Z.para(doc, 'Approved scope — every item of the approved quotation(s) and where it is executed:', 10, True,
                after=2).paragraph_format.keep_with_next = True
         t = doc.add_table(rows=1 + len(spec['trace']), cols=4); t.style = 'Table Grid'; Z.fix_grid(t, [16, 116, 30, 28])
         for j, h in enumerate(['Item', 'Approved scope (as quoted and ordered)', 'MS Steps', 'RA Rows']):
@@ -252,6 +252,8 @@ def build_ms(spec, out):
 
 # ---------------------------------------------------------------- AUDIT (clause R/M audit checklist)
 PRICE_RX = re.compile(r'\bAED\b|\bprice\b|\brate\s*\(|\bamount\b|\bcost\b|\d{1,3}(,\d{3})+\.\d{2}', re.I)
+# MD rule 17 Nov 2026: RA / MS carry no LPO / PO details and no financial wording (advance, payment, invoice, contract value)
+COMM_RX = re.compile(r'\bL?PO\s?-?\d{3,}|\bPR\s\d{5,}|purchase order no|\badvance\b|\bpayment\b|\binvoice\b|contract value|goods received', re.I)
 
 
 def _texts(obj):
@@ -311,9 +313,9 @@ def audit_rams(ra, ms, scope_items):
     # D1 no prices anywhere
     for name, sp in (('RA', ra), ('MS', ms)):
         for txt in _texts(sp):
-            m = PRICE_RX.search(txt)
+            m = PRICE_RX.search(txt) or COMM_RX.search(txt)
             if m:
-                f.append(f'{name}: commercial term "{m.group(0)}" in: {txt[:70]}')
+                f.append(f'{name}: commercial / PO term "{m.group(0)}" in: {txt[:70]}')
     # D2 same references both ways
     if ms['ra_ref'] not in ' '.join(_texts(ms['info'])):
         f.append('MS does not cite its RA reference')
