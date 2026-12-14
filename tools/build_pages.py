@@ -94,9 +94,19 @@ SERVICES = [
    ("Typical civil packages", "Spalled and damaged concrete repaired with repair mortars, cracks sealed by resin injection, new blockwork and partitions, drainage replacement and controlled demolition ahead of refurbishment."),
    ("Part of a bigger job", "Civil works often come before waterproofing, flooring or fit-out. Because those trades are also ours, one programme covers the sequence and nobody waits on another contractor."),
    ("Repairs that last", "Before repairing concrete we break out loose and damaged material, treat exposed reinforcement and rebuild the section with repair mortar, so the repair bonds and does not spall again. Cracks are assessed first: live cracks and dormant cracks need different treatment."),
+   ("Who we do civil works for", "Facilities managers, property owners, factories and main contractors across Dubai, Sharjah and Abu Dhabi. Typical scopes are spalled concrete on a car park soffit, podium or column, cracks in a slab or wall, new block partitions in a warehouse or office, drainage replacement in a washroom or around a building, and strip-out or demolition before a refurbishment."),
+   ("The repair before the finish", "Most finishes fail because of what is underneath them. An epoxy floor laid over cracked or damaged concrete, a membrane laid over a broken roof slab, or paint applied over cracked render will show the same defect again. Because waterproofing, epoxy flooring, painting and fit-out are also our own trades, the civil repair and the new finish are planned together and done in the right order by the same team."),
+   ("Drainage and paving", "Blocked, broken or badly laid drainage causes leaks, standing water and paving that sinks or breaks. We replace drainage inside buildings, such as in washroom renovations, and around them, and because hard landscaping is also one of our trades, drainage, kerbs and interlock paving can be rebuilt in the same programme."),
+   ("Strip-out and demolition", "Controlled demolition and strip-out of partitions, ceilings, finishes and damaged areas ahead of a refurbishment, a fit-out or reinstatement after fire damage. We protect the parts of the building that stay, control dust and debris, and keep the rest of the premises safe and usable."),
+   ("Working in occupied buildings", "Civil work is noisy and dusty, and it usually happens in buildings that stay open. We phase the work in sections, keep working areas separated with barricades and signage, plan noisy work for agreed hours, and leave areas clean and safe at the end of each shift."),
+   ("Who carries out the work", "The same Z-Link team covers management (commercial, estimating and project control), engineering (site survey and method statements), safety and QC (inspections, permits and quality checks) and the site crews of masons and fitters. Our sites are staffed by Z-Link employees: our own people turn up to do the work."),
+   ("What to ask before you choose a contractor", "Ask for a site visit before the price, an itemised quotation that names the repair method and materials, how the cause of the damage will be dealt with, how the building and its users will be protected, and the warranty terms in writing. A repair price that does not say how the cause is treated cannot be compared fairly with one that does."),
   ],
-  items=["Concrete repair", "Crack injection", "Blockwork", "Drainage", "Demolition"],
-  projects=[], related=["waterproofing", "fit-out", "epoxy-flooring"], faq=[("Can you carry out drainage replacement in an occupied building?", "Yes. We plan the work in sections with temporary arrangements so washrooms and facilities stay usable as far as possible.")]),
+  items=["Concrete repair", "Crack injection", "Blockwork and partitions", "Drainage", "Demolition and strip-out", "Repairs before waterproofing, flooring and painting"],
+  projects=[], related=["waterproofing", "fit-out", "epoxy-flooring"], faq=[("Can you carry out drainage replacement in an occupied building?", "Yes. We plan the work in sections with temporary arrangements so washrooms and facilities stay usable as far as possible."),
+   ("Do you repair concrete before waterproofing or an epoxy floor?", "Yes. Damaged concrete and cracks are repaired first, so the new membrane or floor is not laid over a defect. Because waterproofing and epoxy flooring are our own trades, both steps run in one programme."),
+   ("Do you treat the rusted steel inside spalled concrete?", "Yes. We break out the loose concrete, treat the exposed reinforcement and rebuild the section with repair mortar so the repair bonds and does not spall again."),
+   ("Can you demolish and strip out before a refurbishment?", "Yes. We carry out controlled strip-out and demolition ahead of refurbishment, fit-out or fire reinstatement, protecting the parts of the building that stay and keeping the rest of the premises safe.")]),
  dict(slug="painting", name="Painting",
   title="Interior & Exterior Painting Contractor in Dubai | Z-Link",
   desc="Interior and exterior painting for villas, apartments, towers, offices and restaurants in Dubai: dual-tone facades, feature walls, texture and decorative finishes.",
@@ -208,7 +218,7 @@ AREAS = [
 CSS = "/assets/css/pages.css"
 
 # Per-page sitemap lastmod (default 2026-11-07). Update when a page's content changes.
-LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23", "/services/painting/": "2026-11-30", "/areas/dubai/": "2026-12-07"}
+LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23", "/services/painting/": "2026-11-30", "/areas/dubai/": "2026-12-07", "/services/civil-works/": "2026-12-14"}
 
 
 def e(s):
