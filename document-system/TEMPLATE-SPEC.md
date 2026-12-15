@@ -31,7 +31,7 @@ Modelled on MW/10/1228. Applies to tax invoices and proforma invoices.
 | # | Clause | Specification |
 |---|---|---|
 | B1 | **Two top boxes** | Side by side. **LEFT** the `TO,` block: client legal name, full address, client TRN, then CONTACT / MOBILE / EMAIL ID. **RIGHT** the invoice block: INVOICE (or PROFORMA INVOICE) number, Date, Contact: Moiz Husain, LPO No, Quote Ref, Project Location, Subject. **Every line in both boxes is set in BOLD**, and **one blank line separates the client TRN line from the CONTACT line** in the left box (MD rules, 27 Oct 2026) — use `top_boxes()` in `zlink_doc.py`, which applies both. |
-| B2 | **Title** | Centred, bold, underlined: `TAX INVOICE` or `PROFORMA INVOICE`. |
+| B2 | **Title** | Centred, bold, underlined, navy: `TAX INVOICE` or **`PROFORMA TAX INVOICE`**. **MD rule 16 Dec 2026, permanent:** a proforma is always titled `PROFORMA TAX INVOICE` - never `PROFORMA INVOICE` - and the top-right box reads `PROFORMA TAX INVOICE NO:`. Use `doc_title()` / `PROFORMA_TITLE` in `zlink_doc.py`; never type the title by hand. |
 | B3 | **Line-item table** | Columns `SR NO \| DESCRIPTION \| UNIT \| QTY \| RATE \| TOTAL AMOUNT`. **Data alignment (MD rule, 27 Oct 2026):** every data cell from the first line item down to NET TOTAL is **vertically middle**; UNIT, QTY and RATE values are **horizontally centred**; TOTAL AMOUNT values are **right-aligned**. Apply with `align_items()` in `zlink_doc.py` after `fix_grid()`. |
 | B4 | **Totals rows** | `GROSS TOTAL`, `VAT @ 5%`, `NET TOTAL`. Each label sits in the **RATE column alone, right-aligned**, with SR NO + DESCRIPTION + UNIT + QTY merged into one blank cell, and the figure in TOTAL AMOUNT. Never spread across several columns or the full row width. The RATE column is **at least 30 mm** so "GROSS TOTAL" sits on one line. |
 | B5 | **Total in Words** | `Total in Words:  U.A.E. DIRHAMS <amount> ONLY`. Add `AND FILS nn/100` before `ONLY` when there are fils. **Placement (MD rule, 28 Oct 2026, measured on MW/10/1228): the LAST ROW of the line-item table, merged across all six columns, bold, directly beneath NET TOTAL** — never a free paragraph below the table. Use `words_row()` in `zlink_doc.py`. |
@@ -96,7 +96,7 @@ Title is 14 pt bold, underlined. Table header row is 10 pt bold.
 
 | Element | Colour |
 |---|---|
-| Title (`TAX INVOICE` / `PROFORMA INVOICE`) | **Navy** `#1F3864` |
+| Title (`TAX INVOICE` / `PROFORMA TAX INVOICE`) | **Navy** `#1F3864` |
 | Line-item table **header row** | **Navy** `#1F3864` |
 | `RAK BANK` in the bank header | **Red** `#C00000` |
 | Everything else | **Black** |
@@ -199,5 +199,6 @@ section A is an equally mandatory, separate standard.
 - [ ] Arithmetic re-computed independently; 5% VAT shown separately
 - [ ] Duplicate-data check: no fact stated twice without contractual need
 - [ ] Repeated-phrase check (MD rule 17 Nov 2026): no phrase or sentence repeated anywhere in the document or its covering email — e.g. a SUBJECT that restates the line-item description, or an email restating figures already in the attachment. Only party legal names in signature blocks and reference numbers in the particulars may repeat.
+- [ ] B2 proforma title reads exactly `PROFORMA TAX INVOICE` (and `PROFORMA TAX INVOICE NO:` in the top box), navy, via `doc_title()` - `PROFORMA INVOICE` is an automatic FAIL
 - [ ] B6 Payment Terms reads exactly "Payment Terms: 100% due upon receipt of the invoice."
 - [ ] No wording signalling reduced quality

@@ -234,7 +234,7 @@ def top_boxes(doc, client_lines, invoice_lines):
     """Clause B1 — the two side-by-side top boxes of a tax invoice / proforma.
 
     LEFT: the `TO,` block (client legal name, address, TRN, CONTACT, MOBILE,
-    EMAIL ID). RIGHT: the invoice block (INVOICE/PROFORMA INVOICE no., Date,
+    EMAIL ID). RIGHT: the invoice block (INVOICE/PROFORMA TAX INVOICE no., Date,
     Contact: Moiz Husain, LPO No, Quote Ref, Project Location, Subject).
 
     MD RULES 27 Oct 2026, permanent — do not build these boxes any other way:
@@ -341,6 +341,23 @@ def advance_rows(table, advance_figure, balance_figure, advance_date):
 
     wide('ADVANCE PAYMENT RECEIVED ON ' + advance_date, advance_figure)
     wide('BALANCE PAYABLE', balance_figure, highlight=True)
+
+
+TAX_TITLE = 'TAX INVOICE'
+PROFORMA_TITLE = 'PROFORMA TAX INVOICE'
+PROFORMA_NO_LABEL = 'PROFORMA TAX INVOICE NO: '
+
+
+def doc_title(doc, proforma=False):
+    """Clause B2 - document title, centred, bold, underlined, navy, 14 pt.
+
+    MD RULE 16 Dec 2026, permanent: a proforma is titled
+    "PROFORMA TAX INVOICE" - never "PROFORMA INVOICE" - and its top-right box
+    line reads PROFORMA_NO_LABEL. Never type either by hand.
+    """
+    para(doc, '', after=4)
+    return para(doc, PROFORMA_TITLE if proforma else TAX_TITLE, 14, True,
+                color=NAVY, align=WD_ALIGN_PARAGRAPH.CENTER, underline=True, after=6)
 
 
 PAYMENT_TERMS = 'Payment Terms: 100% due upon receipt of the invoice.'
