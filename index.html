@@ -865,7 +865,7 @@ footer .bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
   </div>
   <form class="rfq reveal" id="rfq" novalidate>
     <label>Name<input name="name" required autocomplete="name"></label>
-    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="hp" aria-hidden="true">Leave empty<input name="zc_trap" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label>
     <label>Company<input name="company" autocomplete="organization"></label>
     <label>Mobile<input name="phone" type="tel" required autocomplete="tel" pattern="[+0-9 ]{8,}"></label>
     <label>Email<input name="email" type="email" autocomplete="email"></label>
@@ -884,7 +884,7 @@ footer .bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
   <div class="dh"><div style="display:flex;align-items:center;gap:12px"><img src="assets/images/logo.webp" alt=""><strong id="qd-title" style="font-family:var(--f-display);font-size:1.4rem">Request a quote</strong></div><button type="button" aria-label="Close" data-close>×</button></div>
   <form id="quick" novalidate>
     <label>Name<input name="name" required autocomplete="name"></label>
-    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="hp" aria-hidden="true">Leave empty<input name="zc_trap" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label>
     <label>Mobile<input name="phone" type="tel" required autocomplete="tel"></label>
     <label>Service<select name="service" class="svc-select"></select></label>
     <label>What needs doing?<textarea name="details" required></textarea></label>
@@ -917,7 +917,7 @@ footer .bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
       <p class="zc-intro">Hello! Before we start, please tell us who we're talking to, so our team can follow up if needed.</p>
       <label><span>Your name <em>*</em></span><input name="name" autocomplete="name" required maxlength="100" placeholder="e.g. Ahmed Khan"></label>
       <label><span>Mobile or email <em>*</em></span><input name="contact" autocomplete="tel" required maxlength="120" placeholder="+971 5x xxx xxxx or name@company.com"></label>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" name="zc_trap" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" aria-hidden="true">
       <label class="consent zc-consent"><input type="checkbox" name="consent"><span>Send me Z-Link news and offers by email or WhatsApp (optional). I can opt out at any time.</span></label>
       <button type="submit" class="zc-go">Start chat</button>
       <p class="zc-err" role="alert"></p>
@@ -1014,6 +1014,7 @@ footer .bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
   document.querySelectorAll('#mobile-menu nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('mobile-menu').hidePopover()})});
 
+  window.ZL_T0=window.ZL_T0||Date.now();
   // forms (live site: POST to the Z-Link enquiry endpoint)
   ['rfq','quick'].forEach(function(id){
     var f=document.getElementById(id);
@@ -1023,7 +1024,7 @@ footer .bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
       var btn=f.querySelector('button[type=submit]'),ok=f.querySelector('.ok'),fd=new FormData(f);
       btn.disabled=true;btn.textContent='Sending...';
       var body={form:id,name:fd.get('name')||'',company:fd.get('company')||'',mobile:fd.get('phone')||'',email:fd.get('email')||'',
-        emirate:fd.get('emirate')||'',service:fd.get('service')||'',details:fd.get('details')||'',website:fd.get('website')||'',consent:fd.get('consent')==='on',page:location.pathname};
+        emirate:fd.get('emirate')||'',service:fd.get('service')||'',details:fd.get('details')||'',website:'',zc_trap:fd.get('zc_trap')||'',elapsed:Date.now()-(window.ZL_T0||0),consent:fd.get('consent')==='on',page:location.pathname};
       fetch('https://wismzgbcgyoysrgziljg.supabase.co/functions/v1/zl-web-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
         .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
         .then(function(x){
@@ -1083,7 +1084,7 @@ footer .bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     if(name.length<2){err.textContent='Please enter your name.';nameI.focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)&&!/^\+?[\d\s()-]{7,20}$/.test(contact)){err.textContent='Please enter a valid mobile number or email.';startF.contact.focus();return}
     var b=startF.querySelector('.zc-go'); b.disabled=true; b.textContent='Starting...';
-    api({action:'start',name:name,contact:contact,website:startF.website.value,consent:startF.querySelector('[name=consent]').checked,page:location.pathname+location.hash}).then(function(j){
+    api({action:'start',name:name,contact:contact,website:'',zc_trap:startF.zc_trap.value,elapsed:Date.now()-(window.ZL_T0||0),consent:startF.querySelector('[name=consent]').checked,page:location.pathname+location.hash}).then(function(j){
       if(!j.ok){err.textContent=j.error||'Could not start the chat.';return}
       S={id:j.chat_id,tk:j.token,ref:j.ref,name:name,h:[]}; save(); chatMode(); add('bot',j.reply); record('bot',j.reply); sendF.m.focus();
     }).catch(function(){err.textContent='Connection problem. Please WhatsApp +971 55 949 5833.'}).finally(function(){b.disabled=false;b.textContent='Start chat'});
