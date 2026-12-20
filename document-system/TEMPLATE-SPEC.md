@@ -154,6 +154,41 @@ Never typeset it by hand and never copy a letterhead from an older job script.
 Audit (adds to section E): letterhead and title must match Q1–Q2 against the
 reference image when rendered — any difference is an automatic **FAIL**.
 
+## R. Risk Assessment and Method Statement (RAMS) — standard for ALL current and upcoming projects, approved by the MD 10 Dec 2026 (module `zlink_rams.py`)
+
+Modelled on the issued model RA / MS pair and corrected by audit. Every RA and MS is built from a project spec with
+`build_ra(spec)` / `build_ms(spec)` and must pass `audit_rams(ra, ms, scope_register)` before it goes to the MD.
+Project specs hold client data and live in the client's Drive folder — never in this repository.
+
+- R1 Official design (section A), A4. Reference series ZL/RA/<job> and ZL/MS/<job>, each with its own revision; the MS cites the exact RA reference and revision, and the RA cites the MS.
+- R2 RA sections in this order: 1 Document information (incl. client permit number and validity blanks) · 2 Scope of work · 3 Risk rating methodology · 4 Risk matrix (new page) · 5 Hazard table (12 columns: Sr, activity, hazard, persons, L, S, RR, controls, L, S, RR, responsible) · 6 PPE · 7 Exclusions (activities not permitted + outside approved scope) · 8 Training · 9 Emergency + contacts · 10 Monitoring · 11 Signatures.
+- R3 Risk rating RR = L × S, bands LOW 1–4, MEDIUM 5–9, HIGH 10–25, stated in words. Every RR cell is computed from the matrix, never typed. Residual risk is never HIGH and never above the initial risk. The matrix and RR cells carry the functional colours (L 92D050, M FFD966, H FF5B5B) — the only permitted exception to A6.
+- R4 Controls cite the client's own HSE rules by clause (permit to work, 110 V tools, ladder and tower rules, COSHH, fire equipment, waste carrier, induction, accident form). Respiratory protection matches the product: P2/FFP2 for dust, A2P2 combined filter for any solvent-based paint, stain or lacquer.
+- R5 MS sections in this order: 1 Document information (incl. related RA, revision note, permit, duration) · 2 Purpose and scope with the scope-traceability table · 3 Team · 4 Equipment · 5 Materials · 6 Exclusions · 7 Sequence of work (Step, Activity, Description, PPE, Responsible, Hazard Ref.; phase rows merged) · 8 Hold points · 9 Emergency + contacts · 10 Environmental · 11 Signatures.
+- R6 Scope match (mandatory). The MS carries a traceability table with one row per item of the APPROVED quotation(s) as ordered on the PO: item number, approved scope in the quotation's own terms (areas, quantities, sizes, colours, materials, profiles, brands, tests), MS steps, RA rows. Nothing outside the approved items; nothing approved left out. Any deviation (client selection, re-sequence, change of finish) is written as a deviation and tied to a hold point for written client confirmation.
+- R7 Quotation exclusions, warranty wording, programme and duration are copied from the approved quotation, not rewritten. Client-side responsibilities (artwork, closures, approvals) are stated as the client's.
+- R8 No prices, rates, amounts or totals anywhere in an RA or MS, and no LPO / PO numbers or financial wording (advance, payment, invoice, contract value) — MD rule 17 Nov 2026. The scope is cited by the approved quotation references only.
+- R9 Subcontracted or vendor work names the client's approval requirement for subcontracting.
+- R10 Hold points: one for every client selection, sample, proof, drawing and commissioning test in the approved scope.
+- R11 Signature tables for Prepared / Reviewed / Approved (client) never split across pages.
+- R12 No duplicate or repeated content (MD rule 10 Dec 2026, building on 23 Oct and 17 Nov 2026). Every fact appears once in each document, in the place the format assigns it:
+  - Particulars table carries only reference, related RA/MS, location, client, approved scope, date, revision, permit, duration/validity. No Document Title, Project Name, Contractor, Trade Licence/TRN, Prepared By or Reviewed By rows — the title, banner, footer and signature table already carry them.
+  - The MS traceability table carries item, short title with the approved quantity/size, MS steps and RA rows; the approved detail (materials, brands, colours, tests) is written once in Section 5 or the step that executes it.
+  - Hazard controls live in the RA; MS steps say "controls: RA #n" instead of restating them. Hold points state the gate once; steps say "only after HP-0n".
+  - Exclusions are stated once (Section 7 RA / Section 6 MS), not again in the scope paragraphs. Programme dates are stated once (MS Section 1).
+  - Within the RA, a control appears in one row only; other rows refer to it ("as row 3"). Section 9 carries the emergency procedure; rows refer to it.
+  - Automated check: audit_rams fails any 9-word run that appears in two different items of one document (table columns that repeat by design — PPE, Responsible, Hazard Ref., Persons at Risk — and contacts/signatures are exempt). The auditor also reads the full text once for paraphrased repeats.
+
+**RAMS post-drafting audit (run by `audit_rams`, then by the Operations and QC Internal Auditor, before the MD sees it):**
+1. Every RR band recomputed; no residual HIGH; no residual above initial.
+2. Every "RA #" in the MS exists in the RA; every MS step in the traceability table exists.
+3. Every approved item present in the traceability table, and no item that is not approved.
+4. Scope register: every approved quantity, size, colour code, material, profile, brand, test, exclusion, programme and warranty term from the quotation appears verbatim in the MS.
+5. Price and PO scan: no AED, rate, amount, cost or money figure; no LPO / PO number; no advance, payment or invoice wording.
+6. RA ↔ MS references and revisions agree.
+7. Repeat check: audit_rams D3 zero findings, then a full manual read for paraphrased repeats (R12).
+8. Render check of the PDF: no table header orphaned, no signature block split.
+
 ## C. Output set
 
 Every tax invoice and proforma invoice is delivered as **DOCX + PDF + JPEG**.
@@ -201,3 +236,4 @@ section A is an equally mandatory, separate standard.
 - [ ] Repeated-phrase check (MD rule 17 Nov 2026): no phrase or sentence repeated anywhere in the document or its covering email — e.g. a SUBJECT that restates the line-item description, or an email restating figures already in the attachment. Only party legal names in signature blocks and reference numbers in the particulars may repeat.
 - [ ] B6 Payment Terms reads exactly "Payment Terms: 100% due upon receipt of the invoice."
 - [ ] No wording signalling reduced quality
+- [ ] R1–R12 and the RAMS post-drafting audit for every risk assessment and method statement (audit_rams PASS + render check)
