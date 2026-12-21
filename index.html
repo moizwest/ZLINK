@@ -339,8 +339,9 @@ dialog.cert img{width:100%;border-radius:4px}
 .crew-card figcaption{position:absolute;inset:auto 0 0 0;padding:14px 18px;z-index:2;color:#fff;font-family:var(--f-display);font-weight:700;letter-spacing:.06em;font-size:1.05rem;background:linear-gradient(0deg,rgba(7,28,32,.95),rgba(7,28,32,0));display:flex;align-items:center;gap:10px}
 .crew-card figcaption::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--amber)}
 .crew-card figcaption::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--brand)}
-@media (max-width:900px){.crew-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.crew-grid{grid-template-columns:1fr;max-width:420px}}
+.crew-card:last-child:nth-child(3n+1){grid-column:2}
+@media (max-width:900px){.crew-grid{grid-template-columns:1fr 1fr}.crew-card:last-child:nth-child(3n+1){grid-column:auto}.crew-card:last-child:nth-child(2n+1){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}}
+@media (max-width:560px){.crew-grid{grid-template-columns:1fr;max-width:420px}.crew-card:last-child:nth-child(2n+1){width:auto}}
 /* footer */
 footer{background:var(--deep);color:#b4c8cb;font-size:.92rem;position:relative}
 footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--brand)}
@@ -692,6 +693,7 @@ footer .bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     <figure class="crew-card reveal"><img src="assets/team/u-staff4.webp" alt="Z-Link team member" width="720" height="900" loading="lazy"><figcaption>Z-Link team</figcaption></figure>
     <figure class="crew-card reveal"><img src="assets/team/u-staff5.webp" alt="Z-Link team member" width="720" height="900" loading="lazy"><figcaption>Z-Link team</figcaption></figure>
     <figure class="crew-card reveal"><img src="assets/team/u-staff6.webp" alt="Z-Link team member" width="720" height="900" loading="lazy"><figcaption>Z-Link team</figcaption></figure>
+    <figure class="crew-card reveal"><img src="assets/team/u-staff7.webp" alt="Z-Link engineer" width="720" height="900" loading="lazy"><figcaption>Z-Link team</figcaption></figure>
   </div>
 </div></section>
 <section class="safety" id="safety">
