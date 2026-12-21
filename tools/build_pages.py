@@ -140,9 +140,19 @@ SERVICES = [
    ("Intumescent coatings", "Fire-rated intumescent coating of structural steel, applied to the specified thickness."),
    ("Approvals", "Where a scope needs Dubai Civil Defence approval, we deliver it with DCD-approved partners and say so at quotation stage."),
    ("Planning around a live system", "Fire protection has to stay available. We agree the isolation window with the facility team, prepare fittings in advance and restore the system the same day wherever the scope allows."),
+   ("Who we work for", "Factories, warehouses, residential and commercial buildings, and the facilities managers and property owners who look after them, across Dubai, Sharjah and Abu Dhabi. Typical scopes are a fire pump suction line that has corroded or started drawing air, a fire main that needs replacing, a set of fire exit doors that need maintenance, coating and overhaul, and structural steel that needs a fire-rated coating."),
+   ("When a fire pump suction line needs replacing", "Galvanised iron (GI) suction pipework inside or beside a fire water tank corrodes over time. A common sign is air being drawn in while the pump runs, so the pressure drops and the pump cannot deliver what it should. Replacing the line in HDPE, which does not rust, with new fittings and, where needed, a new foot valve, removes the cause instead of patching a pipe that will fail again."),
+   ("How a pipework job runs", "We survey the pump room and tank, confirm the route, sizes, fittings and valves, and send an itemised quotation that states the scope, what is excluded and the time the system will be out of service. Fittings are prepared before the shutdown, the old section is removed, the new line is installed and the pump is run and checked before we leave. Where possible we work from the flange side so the tank does not have to be drained."),
+   ("Fire exit door overhaul", "Fire exit doors take daily use and slowly stop doing their job: closers weaken, hinges drop, locks and panic hardware stick, and coatings wear. Our overhaul covers inspection of each door, adjustment and repair of the leaf, frame and hardware, surface preparation and repainting. Every door is listed with its condition and the work done. Where a door or frame has to be replaced or recertified, that work is quoted with DCD-approved partners."),
+   ("Intumescent coating of structural steel", "An intumescent coating expands in a fire and slows the steel from heating up. The protection depends on the thickness applied, so the work follows the same discipline as our industrial coatings: surface preparation, a compatible primer, the intumescent coat built up to the specified dry-film thickness, and a sealer or topcoat where the system calls for it. Thickness is measured and recorded as the work proceeds."),
+   ("One contractor around the fire works", "Fire system works often sit inside a bigger job, such as a warehouse or office fit-out, a pump room repair or reinstatement after a fire. Civil works, painting, coatings and fit-out are our own trades, so the surrounding work is planned in the same programme, and our own staff are on site."),
+   ("What to ask before you choose a contractor", "Ask for a site visit before the price, an itemised quotation that names the pipe material, fittings and valves or the coating system and thickness, how long the system will be out of service, which parts of the work need Civil Defence approval and who will hold it, and the warranty terms in writing. A price that does not say who handles the Civil Defence side cannot be compared fairly with one that does."),
   ],
-  items=["Fire mains", "Pump suction lines", "Fire doors", "Intumescent coatings"],
-  projects=[], related=["industrial-coatings", "civil-works", "fit-out"], faq=[("Do you hold Civil Defence approval?", "Works that need Dubai Civil Defence approval are carried out with DCD-approved partners, and we state this at quotation stage.")]),
+  items=["Fire mains", "Pump suction lines", "HDPE and GI pipework", "Foot valves and fittings", "Fire exit door overhaul", "Intumescent coatings"],
+  projects=[], related=["industrial-coatings", "civil-works", "fit-out"], faq=[("Do you hold Civil Defence approval?", "Works that need Dubai Civil Defence approval are carried out with DCD-approved partners, and we state this at quotation stage."),
+   ("Why is my fire pump losing pressure?", "One common cause is a corroded suction line drawing air while the pump runs. We inspect the suction pipework, fittings and foot valve on site and quote the repair, often replacing the line in HDPE."),
+   ("Do you have to drain the fire water tank to replace the suction line?", "Not always. Where the layout allows, we remove and replace the line from the pump-side flange so the tank stays full. The survey confirms the method before we quote."),
+   ("Can you overhaul fire exit doors in an occupied building?", "Yes. We work door by door so exits stay usable, list each door's condition and the work done, and quote any door or frame replacement that needs Civil Defence approval with DCD-approved partners.")]),
  dict(slug="landscaping", name="Landscaping",
   title="Landscaping & Interlock Paving Contractor in Dubai | Z-Link",
   desc="Soft and hard landscaping in Dubai for villas, communities and campuses: palms and lawns, interlock paving, sports grounds, granite and water features.",
@@ -218,7 +228,7 @@ AREAS = [
 CSS = "/assets/css/pages.css"
 
 # Per-page sitemap lastmod (default 2026-11-07). Update when a page's content changes.
-LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23", "/services/painting/": "2026-11-30", "/areas/dubai/": "2026-12-07", "/services/civil-works/": "2026-12-14"}
+LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23", "/services/painting/": "2026-11-30", "/areas/dubai/": "2026-12-07", "/services/civil-works/": "2026-12-14", "/services/fire-systems/": "2026-12-21"}
 
 
 def e(s):
