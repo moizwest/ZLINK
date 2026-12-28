@@ -51,10 +51,21 @@ SERVICES = [
    ("Where we waterproof", "We work on warehouse and factory roofs, building podiums and terraces, basements, bathrooms and other wet areas, and water tanks. Many jobs start with a leak: we trace the source on site before proposing a repair, so you pay for the fix the building needs, not a blanket replacement."),
    ("Systems we apply", "We select polyurethane, bituminous or cementitious systems to suit the substrate, exposure and use, and apply them to the manufacturer's specification. Joints, upstands, drains and penetrations get the detailing attention, because that is where most roofs fail."),
    ("How a waterproofing job runs", "Survey and leak investigation, an itemised quotation naming the system and programme, surface preparation, application, then a flood or water test where the detail allows it before handover."),
+   ("Who we waterproof for", "We work for facilities managers, property owners, factories and main contractors. In Sharjah that is mostly factory and warehouse roofs in Al Sajaa and Industrial Areas 5, 13 and 15, close to our workshop. In Dubai it ranges from warehouses in Dubai Investments Park and Al Quoz to podiums and car parks on commercial towers, and roofs, terraces and wet areas for villa owners and residential communities."),
+   ("Finding the leak before pricing the repair", "Water often appears some distance from where it gets in. It can travel along a slab, a joint or a pipe before it shows on a ceiling. So the survey looks at the whole route: the membrane, joints and upstands, drains and outlets, and every penetration such as pipes, ducts and equipment bases. The quotation then names what failed and the repair for it, whether that is a local repair or a new system over the whole area."),
+   ("Roofs on buildings that stay open", "Most of the roofs we work on are over factories, warehouses and occupied buildings that keep running. We phase the roof area by area so only part is open at a time, with barricades, signage and permits, and we can plan night or weekend shifts where needed. Residents and staff below are kept informed at each step."),
+   ("Repair the substrate first", "A membrane laid over a broken roof slab or cracked concrete will show the same defect again. Because civil works are also our own trade, damaged concrete and cracks are repaired first and the waterproofing follows in the same programme, by the same team, so nobody waits on another contractor."),
+   ("Wet areas and washrooms", "In bathrooms and washrooms the waterproofing sits under the tiles, where nobody sees it until it fails. During a washroom renovation we do the strip-out, drainage and waterproofing before the new finishes go on, and because fit-out is also our trade, the same team finishes the room. That hidden layer is where most washroom leaks are prevented."),
+   ("Manufacturer systems", "We apply Sika and Fosroc systems to the manufacturer's specification. Six of our team completed Sika U.A.E.'s Basic Application Training for Sikafloor floor systems on 31 December 2025. That is basic application training: Z-Link is not a Sika approved applicator, and the warranty terms for each job are set out in our quotation."),
+   ("Who looks after your job", "The same Z-Link team covers management (commercial, estimating and project control), engineering (site survey, system selection and method statements), safety and QC (inspections, permits and quality checks) and the site crews who apply the system. These are our own employees, not labour hired for the job."),
+   ("What to ask any waterproofing contractor", "Where exactly is the water getting in, and how did you find it? Which system are you proposing, by name, and why does it suit this roof or room? How will joints, drains, upstands and penetrations be detailed? Will the area be flood or water tested before handover? Who carries out the work: your own crews or a subcontractor? And what are the warranty terms, in writing? A good quotation answers all of these before you sign."),
   ],
-  items=["Roof membranes", "Basement tanking", "Wet areas", "Water tanks", "Podiums and terraces", "Leak investigation and repair"],
-  projects=[], related=["industrial-coatings", "civil-works", "epoxy-flooring"],
-  faq=[("Can you find where my roof is leaking?", "Yes. We inspect the roof, joints, drains and penetrations on site and trace the source before quoting the repair.")]),
+  items=["Roof membranes", "Basement tanking", "Wet areas", "Water tanks", "Podiums and terraces", "Leak investigation and repair", "Concrete and crack repair before waterproofing", "Flood or water testing"],
+  projects=[], related=["industrial-coatings", "civil-works", "epoxy-flooring", "fit-out"],
+  faq=[("Can you find where my roof is leaking?", "Yes. We inspect the roof, joints, drains and penetrations on site and trace the source before quoting the repair."),
+   ("Can you waterproof our warehouse roof while the warehouse keeps working?", "Yes. We phase the roof area by area with barricades, signage and permits, and can plan night or weekend shifts so operations below continue."),
+   ("Do you repair the concrete before waterproofing?", "Yes. Damaged concrete and cracks are repaired first, so the new membrane is not laid over a defect. Civil works are our own trade, so both steps run in one programme."),
+   ("Do you hold manufacturer approval from Sika?", "No. We apply Sika and Fosroc systems to the manufacturer's specification, and six of our team completed Sika U.A.E.'s Basic Application Training for Sikafloor floor systems on 31 December 2025. Z-Link is not a Sika approved applicator.")]),
  dict(slug="epoxy-flooring", name="Epoxy Flooring",
   title="Epoxy Flooring Contractor in Dubai & Sharjah | Z-Link",
   desc="Epoxy floors for warehouses, factories and car parks in Dubai and Sharjah: grinding, self-levelling and anti-slip finishes, coving and line marking. Own crews.",
@@ -228,7 +239,7 @@ AREAS = [
 CSS = "/assets/css/pages.css"
 
 # Per-page sitemap lastmod (default 2026-11-07). Update when a page's content changes.
-LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23", "/services/painting/": "2026-11-30", "/areas/dubai/": "2026-12-07", "/services/civil-works/": "2026-12-14", "/services/fire-systems/": "2026-12-21"}
+LASTMOD = {"/services/landscaping/": "2026-11-09", "/projects/": "2026-11-16", "/services/fit-out/": "2026-11-23", "/services/painting/": "2026-11-30", "/areas/dubai/": "2026-12-07", "/services/civil-works/": "2026-12-14", "/services/fire-systems/": "2026-12-21", "/services/waterproofing/": "2026-12-28"}
 
 
 def e(s):
